@@ -2,8 +2,7 @@ import Intersecting from "./Intersecting";
 import { Tooltip } from "antd";
 import { LazyLoadImage } from "react-lazy-load-image-component";
 
-import ProfilePic from "@app/assets/images/Img_square1.jpg";
-import BlurredProfilePic from "@app/assets/images/Img_square1-compressed.jpg";
+import ProfilePlaceholder from "@app/assets/images/profile-placeholder.svg";
 import "react-lazy-load-image-component/src/effects/blur.css";
 
 export default function AboutMeSection() {
@@ -50,10 +49,10 @@ export default function AboutMeSection() {
         >
           <LazyLoadImage
             className="profile-pic"
-            src={ProfilePic}
-            alt="Immagine Profilo"
+            src={ProfilePlaceholder}
+            alt="Placeholder immagine profilo"
             effect="blur"
-            placeholderSrc={BlurredProfilePic}
+            placeholderSrc={ProfilePlaceholder}
           />
         </Intersecting.div>
         {/* ------------Extra info row------------ */}
