@@ -2,11 +2,7 @@
 import { works } from '../lib/projects';
 const project = works[0];
 const { priority = false } = Astro.props as { priority?: boolean };
-const views = [
-  { label: 'Home', desktop: project.cover, mobile: project.mobile, note: 'La presentazione dello studio e l’accesso diretto alle consulenze.' },
-  { label: 'Consulenze', desktop: '/assets/barbara-consulenze-1440.webp', mobile: '/assets/barbara-consulenze-390.webp', note: 'Una pagina per capire come si svolge la consulenza e quale percorso scegliere.' },
-  { label: 'Catalogo', desktop: '/assets/barbara-catalogo-1440.webp', mobile: '/assets/barbara-catalogo-390.webp', note: 'Prodotti e schede consultabili anche da telefono.' },
-];
+const views = project.views ?? [];
 ---
 <article class="case-spotlight" data-case data-reveal>
   <div class="case-body">
@@ -19,7 +15,7 @@ const views = [
     <a class="case-stage" href={`/progetti/${project.slug}/`} aria-label={`Apri ${project.name}`}>
       {views.map((view, index) => <div class="case-view" data-case-view={index} data-current={index === 0 ? 'true' : undefined} aria-hidden={index > 0 ? 'true' : undefined}>
         <img class="case-desktop" src={view.desktop} srcset={index === 0 ? `/assets/barbara-760.webp 760w, ${view.desktop} 1440w` : undefined} sizes={index === 0 ? '(max-width: 700px) 73vw, 44vw' : undefined} width="1440" height="960" alt={`${view.label} di Studio Barbara T su computer`} loading={priority && index === 0 ? 'eager' : 'lazy'} fetchpriority={priority && index === 0 ? 'high' : undefined} decoding="async" />
-        <span class="case-phone" aria-hidden="true"><img src={view.mobile} width="390" height="844" alt="" loading="lazy" decoding="async" /></span>
+        <span class="case-phone" aria-hidden="true"><img src={index === 0 ? project.mobile : view.mobile} width="390" height="844" alt="" loading="lazy" decoding="async" /></span>
       </div>)}
       <span class="case-stage-action" aria-hidden="true">Apri il progetto ↗</span>
     </a>

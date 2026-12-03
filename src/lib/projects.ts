@@ -1,3 +1,10 @@
+export interface ProjectView {
+  label: string;
+  desktop: string;
+  mobile: string;
+  note: string;
+}
+
 export interface Project {
   slug: string;
   name: string;
@@ -11,6 +18,8 @@ export interface Project {
   video?: { id: string; start: number; end: number };
   repo?: string;
   demo?: string;
+  embedSite?: boolean;
+  views?: ProjectView[];
 }
 
 export const works: Project[] = [
@@ -19,16 +28,22 @@ export const works: Project[] = [
     summary: 'Un sito per presentare le consulenze, orientarsi nel catalogo e prendere contatto con lo studio.',
     cover: '/assets/barbara-1440.jpg', mobile: '/assets/barbara-390.jpg',
     alt: 'Pagina iniziale del sito Studio Barbara T', site: 'https://studiobarbarat.it/',
+    views: [
+      { label: 'Home', desktop: '/assets/barbara-1440.jpg', mobile: '/assets/barbara-display-mobile.webp', note: 'La presentazione dello studio e l’accesso diretto alle consulenze.' },
+      { label: 'Consulenze', desktop: '/assets/barbara-consulenze-1440.webp', mobile: '/assets/barbara-consulenze-390.webp', note: 'Una pagina per capire come si svolge la consulenza e quale percorso scegliere.' },
+      { label: 'Catalogo', desktop: '/assets/barbara-catalogo-1440.webp', mobile: '/assets/barbara-catalogo-390.webp', note: 'Prodotti e schede consultabili anche da telefono.' },
+    ],
     sections: [
-      { title: 'Il progetto', text: 'Il sito raccoglie consulenze, trattamenti e prodotti. Ho lavorato alla direzione grafica, al sito pubblico e al pannello che permette allo studio di aggiornare i contenuti da sé.' },
-      { title: 'Il lavoro sulla SEO', text: 'Ho dato a consulenze e trattamenti pagine con un indirizzo proprio e collegamenti dalle sezioni pertinenti. Ho preparato metadati e sitemap e, dopo il lancio, ho verificato in Search Console che la Home fosse indicizzata.' },
+      { title: 'Il progetto', text: 'Chi arriva sul sito può capire quale consulenza fa per sé, orientarsi nel catalogo e contattare lo studio. Ho curato la direzione grafica e sviluppato sia il sito pubblico sia il pannello che permette allo studio di aggiornare servizi e prodotti.' },
+      { title: 'Il lavoro sulla SEO', text: 'Ho dato alle consulenze e ai trattamenti URL dedicati e li ho collegati dalle sezioni pertinenti. Prima del lancio ho controllato metadati, indirizzi canonici e sitemap. Sul dominio definitivo ho poi verificato con Search Console che Google avesse indicizzato la Home.' },
     ],
   },
   {
     slug: 'brainbeats', name: 'BrainBeats.ai', category: 'Applicazione web',
     summary: 'Quiz, trivia e sfide giornaliere con domande generate con il supporto dell’IA.',
-    cover: '/assets/brainbeats.webp', alt: 'Home di BrainBeats.ai con il quiz del giorno',
-    site: 'https://frontend-would-you-rather.vercel.app/', repo: 'https://github.com/angeloPradella-github/frontend-would-you-rather',
+    cover: '/assets/brainbeats.webp', mobile: '/assets/brainbeats-mobile.webp', alt: 'Home di BrainBeats.ai con il quiz del giorno',
+    site: 'https://frontend-would-you-rather.vercel.app/', embedSite: true,
+    repo: 'https://github.com/angeloPradella-github/frontend-would-you-rather',
     sections: [{ title: 'Il progetto', text: 'La piattaforma riunisce più modalità di gioco, ciascuna con il proprio percorso. La schermata iniziale dà accesso alla sfida del giorno e alle partite.' }],
   },
   {

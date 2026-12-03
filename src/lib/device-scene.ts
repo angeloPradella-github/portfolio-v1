@@ -32,7 +32,9 @@ function prepareDevice(source: Object3D, displayName: string, width: number, tex
     uv.setXY(index, (point.x - bounds.min.x) / (bounds.max.x - bounds.min.x), (point.y - bounds.min.y) / (bounds.max.y - bounds.min.y));
   }
   uv.needsUpdate = true;
-  screen.material = new MeshBasicMaterial({ map: texture, toneMapped: false, polygonOffset: true, polygonOffsetFactor: -1 });
+  screen.material = new MeshBasicMaterial({
+    map: texture, toneMapped: false, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -2,
+  });
   return { group, screen, bounds: new Box3().setFromObject(group) };
 }
 
@@ -57,8 +59,8 @@ export async function mountDeviceScene(host: HTMLElement): Promise<(() => void) 
   let frame = 0;
   let time = performance.now();
   let hovered = -1;
-  let laptopFocus = 0;
-  let phoneFocus = 0;
+  let focus = 0;
+  let focusVelocity = 0;
   let entrance = 1;
   const signals = new AbortController();
   const dimensions = new ResizeObserver(resize);
@@ -104,7 +106,7 @@ export async function mountDeviceScene(host: HTMLElement): Promise<(() => void) 
   const phone = prepareDevice(phoneModel, 'xXDHkMplTIDAXLN', 1.33, phoneImage.value, Math.PI);
   scene.add(laptop.group, phone.group);
 
-  const camera = new PerspectiveCamera(35, 1, .1, 35);
+  const camera = new PerspectiveCamera(35, 1, 1.5, 25);
   camera.position.set(.03, 1.68, 9.95);
   camera.lookAt(0, .04, 0);
   const light = new DirectionalLight(0xf1f6ff, 2.8);
@@ -153,31 +155,37 @@ export async function mountDeviceScene(host: HTMLElement): Promise<(() => void) 
     if (!visible || disposed) return;
     const dt = Math.min((now - time) / 1000, .05);
     time = now;
-    const laptopGoal = Number(hovered === 0);
-    const phoneGoal = Number(hovered === 1);
-    laptopFocus = MathUtils.damp(laptopFocus, laptopGoal, 10.5, dt);
-    phoneFocus = MathUtils.damp(phoneFocus, phoneGoal, 10.5, dt);
+    const goal = hovered === -1 ? 0 : hovered === 0 ? -1 : 1;
+    // One spring crosses the resting layout on a handoff, retaining velocity on interruption.
+    const frequency = 15;
+    const offset = focus - goal;
+    const slope = focusVelocity + frequency * offset;
+    const decay = Math.exp(-frequency * dt);
+    focus = goal + (offset + slope * dt) * decay;
+    focusVelocity = (focusVelocity - frequency * slope * dt) * decay;
     entrance = MathUtils.damp(entrance, 0, 9, dt);
-    const laptopCenter = MathUtils.smoothstep(laptopFocus, .14, 1);
-    const phoneCenter = MathUtils.smoothstep(phoneFocus, .22, 1);
-    laptop.group.position.set(-.98 + laptopCenter * 1.04 - phoneFocus * 1.52, -1.30 + entrance * .18 - laptopCenter * .25, laptopFocus * 4.68 - phoneFocus * .82);
+    const laptopFocus = Math.max(0, -focus);
+    const phoneFocus = Math.max(0, focus);
+    const laptopCenter = MathUtils.smoothstep(laptopFocus, 0, 1);
+    const phoneCenter = MathUtils.smoothstep(phoneFocus, .33, 1);
+    const phoneAdvance = MathUtils.smoothstep(phoneFocus, 0, .86);
+    const phoneRetreat = MathUtils.smoothstep(laptopFocus, .57, 1);
+    const phoneDepth = MathUtils.smoothstep(laptopFocus, 0, .74);
+    laptop.group.position.set(-.98 + laptopCenter * 1.04 - phoneAdvance * 1.15, -1.30 + entrance * .18 - laptopCenter * .25, laptopCenter * 4.68 - phoneAdvance * .92);
     laptop.group.rotation.set(.025 - laptopCenter * .025, .17 - laptopCenter * .15, .015 * (1 - laptopCenter));
-    phone.group.position.set(2.13 - laptopCenter * .68 - phoneCenter * 2.08, -1.30 + entrance * .32 + phoneCenter * .52 - laptopFocus * .20, .52 + phoneFocus * 3.18 - laptopFocus * 1.14);
+    phone.group.position.set(2.93 - phoneRetreat * 1.48 - phoneCenter * 2.88, -1.30 + entrance * .32 + phoneAdvance * .58 - phoneRetreat * .20, .52 + phoneAdvance * 3.5 - phoneDepth * 1.14);
     phone.group.rotation.set(.045 * (1 - phoneCenter), -.21 + phoneCenter * .21, -.046 * (1 - phoneCenter));
 
-    // Keep the physical volumes apart for every intermediate pose, even on a reversed hover.
-    laptop.group.updateMatrix();
-    phone.group.updateMatrix();
-    laptopBounds.copy(laptop.bounds).applyMatrix4(laptop.group.matrix);
-    phoneBounds.copy(phone.bounds).applyMatrix4(phone.group.matrix);
-    const space = phoneBounds.min.x - laptopBounds.max.x;
-    const depth = Math.max(phoneBounds.min.z - laptopBounds.max.z, laptopBounds.min.z - phoneBounds.max.z);
-    const correction = Math.max(0, .14 - space) * (1 - MathUtils.smoothstep(depth, .14, .67));
-    phone.group.position.x += correction;
-    if (import.meta.env.DEV) host.dataset.deviceGap = Math.max(space + correction, depth).toFixed(3);
-
     renderer.render(scene, camera);
-    if (entrance > .002 || Math.abs(laptopFocus - laptopGoal) > .002 || Math.abs(phoneFocus - phoneGoal) > .002) {
+    if (import.meta.env.DEV) {
+      laptopBounds.copy(laptop.bounds).applyMatrix4(laptop.group.matrix);
+      phoneBounds.copy(phone.bounds).applyMatrix4(phone.group.matrix);
+      const space = phoneBounds.min.x - laptopBounds.max.x;
+      const depth = Math.max(phoneBounds.min.z - laptopBounds.max.z, laptopBounds.min.z - phoneBounds.max.z);
+      host.dataset.deviceGap = Math.max(space, depth).toFixed(3);
+      host.dataset.deviceProgress = focus.toFixed(3);
+    }
+    if (entrance > .002 || Math.abs(focus - goal) > .002 || Math.abs(focusVelocity) > .02) {
       frame = requestAnimationFrame(draw);
     }
   }
@@ -215,9 +223,9 @@ export async function mountDeviceScene(host: HTMLElement): Promise<(() => void) 
     const x = (event.clientX - bounds.left) / bounds.width;
     const y = (event.clientY - bounds.top) / bounds.height;
     if (hovered !== -1) {
-      if (y < .07 || y > .93) setHover(-1);
-      else if (hovered === 0 && x > .72) setHover(1);
-      else if (hovered === 1 && x < .55) setHover(0);
+      if (y < .07 || y > .94) setHover(-1);
+      else if (hovered === 0 && x > .76 && y > .19 && y < .86) setHover(1);
+      else if (hovered === 1 && x < .39 && y > .12 && y < .82) setHover(0);
       return;
     }
     pointer.set(x * 2 - 1, 1 - y * 2);
