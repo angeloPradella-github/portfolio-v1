@@ -1,0 +1,22 @@
+---
+import Site from '../../layouts/Site.astro';
+import Contact from '../../components/Contact.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { works, templates } from '../../lib/projects';
+---
+<Site title="Progetti | Angelo G. Pradella" image={works[0].cover}
+  description="Siti web e applicazioni di Angelo G. Pradella, da Studio Barbara T a BrainBeats.ai. Esplora i progetti e prova i template.">
+  <header class="wrap page-head">
+    <h1>Progetti<span class="accent">.</span></h1>
+    <nav class="section-nav" aria-label="Sezioni dei progetti"><a href="#lavori">In evidenza <span aria-hidden="true">↓</span></a><a href="#template">Template <span aria-hidden="true">↓</span></a></nav>
+  </header>
+  <section class="wrap section-block" id="lavori" aria-labelledby="lavori-heading">
+    <h2 class="visually-hidden" id="lavori-heading">Lavori in evidenza</h2>
+    <div class="work-grid">{works.map((project, index) => <ProjectCard project={project} featured={index === 0} priority={index === 0} />)}</div>
+  </section>
+  <section class="work-section" id="template" aria-labelledby="template-heading">
+    <div class="wrap"><div class="section-title" data-reveal><h2 id="template-heading">Template da provare</h2></div>
+    <div class="work-grid">{templates.map(project => <ProjectCard project={project} section="template" />)}</div></div>
+  </section>
+  <Contact />
+</Site>

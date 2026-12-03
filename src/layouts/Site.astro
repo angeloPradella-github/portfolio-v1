@@ -1,0 +1,56 @@
+---
+import Header from '../components/Header.astro';
+import { identity } from '../lib/identity';
+import '../styles/site.css';
+
+interface Props {
+  title: string;
+  description: string;
+  image?: string;
+  noindex?: boolean;
+  person?: boolean;
+}
+const { title, description, image, noindex = false, person = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const indexable = !noindex && !import.meta.env.DEV && (!process.env.CONTEXT || process.env.CONTEXT === 'production');
+const socialImage = image && new URL(image, Astro.site);
+const profile = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: identity.name,
+  url: new URL('/', Astro.site).href,
+  jobTitle: 'Web developer',
+  sameAs: [identity.linkedin, identity.github],
+};
+---
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f8f9fc" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/favicon.png" type="image/png" />
+    <link rel="canonical" href={canonical} />
+    {!indexable && <meta name="robots" content="noindex, nofollow" />}
+    <meta property="og:locale" content="it_IT" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    {socialImage && <meta property="og:image" content={socialImage} />}
+    <meta name="twitter:card" content={socialImage ? 'summary_large_image' : 'summary'} />
+    {person && <script type="application/ld+json" set:html={JSON.stringify(profile)} />}
+  </head>
+  <body>
+    <a class="skip" href="#contenuto">Vai al contenuto</a>
+    <Header />
+    <main id="contenuto"><slot /></main>
+    <footer class="wrap site-footer">
+      <a class="identity" href="/">{identity.name}<span aria-hidden="true">.</span></a>
+      <span>Trieste, Italia</span>
+      <div><a href={identity.linkedin}>LinkedIn</a><a href={identity.github}>GitHub</a></div>
+    </footer>
+  </body>
+</html>

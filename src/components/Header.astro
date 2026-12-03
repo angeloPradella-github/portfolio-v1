@@ -1,0 +1,21 @@
+---
+import { identity } from '../lib/identity';
+const path = Astro.url.pathname;
+---
+<header class="site-header"><div class="top wrap">
+  <a class="identity" href="/">{identity.name}<span aria-hidden="true">.</span></a>
+  <button class="menu-toggle" type="button" aria-controls="menu-principale" aria-expanded="false" hidden>
+    <span>Menu</span><span class="menu-icon" aria-hidden="true"></span>
+  </button>
+  <nav id="menu-principale" aria-label="Principale">
+    <a href="/progetti/" aria-current={path.startsWith('/progetti/') || path.startsWith('/template/') ? 'page' : undefined}>Progetti</a>
+    <a href="/profilo/" aria-current={path === '/profilo/' ? 'page' : undefined}>Profilo</a>
+    <a class="nav-contact" href="/#contacts">Contatti <span aria-hidden="true">↗</span></a>
+  </nav>
+</div></header>
+
+<script>
+  import { setupHeader, setupReveals } from '../lib/interface';
+  setupHeader();
+  setupReveals();
+</script>

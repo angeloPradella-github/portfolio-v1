@@ -1,0 +1,30 @@
+# Portfolio di Angelo G. Pradella
+
+La V3 è un portfolio statico in Astro. Il ramo `portfolio-v3` parte dal ramo `main` di `portfolio-v1`. La migrazione conserva l'archivio Git della versione pubblicata in `main`.
+
+## Sviluppo locale
+
+Usare Node 22.22.1 o successivo.
+
+```sh
+npm ci
+npm run dev
+npm run build
+npm run preview
+```
+
+Il server di sviluppo apre su `http://localhost:4321/`. La build statica finisce in `dist/`. Netlify legge il comando e la cartella di pubblicazione da `netlify.toml`.
+
+## Come aggiungere un lavoro
+
+I dati delle schede sono in `src/lib/projects.ts`. Ogni lavoro in `works` genera una pagina in `/progetti/` ed entra nella sitemap. Le voci in `templates` generano pagine dimostrative con `noindex`. I relativi HTML sono in `public/demo/`. Descrizioni, contatti e collegamenti principali sono già nell'HTML della build.
+
+La Home carica la scena Three.js quando la hero è visibile, con schermo da almeno 1024 px, puntatore preciso e preferenza di movimento standard. Il browser può mostrare le schermate statiche in assenza di WebGL 2, con risparmio dati o su touch. Lo schermo intero del visualizzatore usa l'API del browser quando disponibile e un dialogo esteso al viewport come alternativa.
+
+## Pubblicazione
+
+Prima di collegare la V3 al dominio, confermare l'indirizzo di contatto, qui ripreso dalla versione online, e il diritto d'uso web di Calibre. Il font viene caricato dalla stessa fonte esterna della V2. Geist e Noto Sans Mono includono la licenza nei rispettivi file in `public/assets/`.
+
+I contesti Netlify di anteprima impostano `noindex`. In produzione la sitemap contiene la Home, il Profilo, l'indice Progetti e i lavori. Le demo HTML e le relative schede sono escluse. Verificare canonical, sitemap e URL in Search Console dopo il passaggio a produzione.
+
+Le immagini dei lavori provengono dal portfolio precedente e da catture del sito Studio Barbara T. Le due foto dei template provvisori provengono da Unsplash. [Foto sushi](https://images.unsplash.com/photo-1579871494447-9811cf80d66c) · [Foto odontoiatria](https://images.unsplash.com/photo-1606811971618-4486d14f3f99) · [Licenza](https://unsplash.com/license)

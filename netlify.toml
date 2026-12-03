@@ -1,0 +1,16 @@
+[build]
+command = "npm run build"
+publish = "dist"
+
+[build.environment]
+NODE_VERSION = "22"
+
+[[headers]]
+for = "/demo/*"
+  [headers.values]
+  X-Robots-Tag = "noindex"
+
+[[redirects]]
+from = "/progetti.html"
+to = "/progetti/"
+status = 301

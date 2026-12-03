@@ -1,0 +1,9 @@
+---
+import ProjectDetail from '../../components/ProjectDetail.astro';
+import { works } from '../../lib/projects';
+export function getStaticPaths() {
+  return works.map(project => ({ params: { slug: project.slug }, props: { project } }));
+}
+const { project } = Astro.props;
+---
+<ProjectDetail project={project} />

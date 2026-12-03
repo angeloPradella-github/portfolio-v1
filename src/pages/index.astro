@@ -1,0 +1,36 @@
+---
+import Site from '../layouts/Site.astro';
+import Contact from '../components/Contact.astro';
+import DeviceHero from '../components/DeviceHero.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { identity } from '../lib/identity';
+import { works } from '../lib/projects';
+---
+<Site title={`${identity.name} | Web developer a Trieste`} image={works[0].cover} person
+  description="Angelo G. Pradella, sviluppatore web full stack a Trieste. Progettazione di interfacce, realizzazione e rifacimento di siti web, SEO tecnica.">
+  <section class="hero wrap" aria-labelledby="titolo">
+    <div class="intro">
+      <p class="eyebrow intro-kicker">Ciao, sono</p>
+      <h1 id="titolo">Angelo G.<br class="hero-break" /> Pradella<span class="accent">.</span></h1>
+      <p class="deck">Mi occupo di sviluppo web <span class="no-wrap">full stack</span> e mi appassiona progettare interfacce ed esperienze digitali. Lavoro da Trieste, a tu per tu con i clienti, e seguo ogni sito dal design alla SEO.</p>
+      <div class="actions">
+        <a class="button primary" href="/progetti/">Esplora i progetti <span aria-hidden="true">↗</span></a>
+        <a class="text-link" href="#contacts">Parliamo del tuo sito <span aria-hidden="true">↘</span></a>
+      </div>
+    </div>
+    <DeviceHero />
+  </section>
+
+  <section class="work-section" id="projects" aria-labelledby="lavori">
+    <div class="wrap">
+      <div class="section-title" data-reveal><h2 id="lavori">Lavori in evidenza</h2><a class="text-link" href="/progetti/">Vedi i progetti <span aria-hidden="true">↗</span></a></div>
+      <div class="work-grid"><ProjectCard project={works[0]} featured /><ProjectCard project={works[1]} /><ProjectCard project={works[2]} /></div>
+    </div>
+  </section>
+
+  <section class="wrap home-profile" id="about" data-reveal>
+    <div><p class="eyebrow">Profilo</p><h2>Dal primo confronto al sito online.</h2></div>
+    <div id="skills"><p>Progetto e sviluppo siti nuovi e rifacimenti. Mi interessa capire da subito come lavora il cliente e cosa deve poter fare chi visita il sito, da telefono e da computer.</p><a class="text-link" href="/profilo/">Il mio percorso <span aria-hidden="true">↗</span></a></div>
+  </section>
+  <Contact />
+</Site>
