@@ -4,7 +4,7 @@ La V3 è un portfolio statico in Astro. Il ramo `portfolio-v3` parte dal ramo `m
 
 ## Sviluppo locale
 
-Usare Node 22.22.1 o successivo.
+Usare Node 22.23.4 o successivo. Netlify usa Node 24.
 
 ```sh
 npm ci
