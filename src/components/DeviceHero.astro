@@ -6,11 +6,10 @@ const project = works[0];
   <a class="device-stage" href={`/progetti/${project.slug}/`} data-device-stage
     data-desktop={project.cover} data-mobile={project.mobile} aria-label={`Guarda il progetto ${project.name}`}>
     <div class="device-fallback" aria-hidden="true">
-      <div class="laptop"><img src={project.cover} srcset={`/assets/barbara-760.webp 760w, ${project.cover} 1440w`} sizes="(max-width: 700px) 68vw, 42vw" width="1440" height="960" alt="" decoding="async" fetchpriority="high" /></div>
-      <div class="phone"><img src={project.mobile} width="390" height="844" alt="" decoding="async" /></div>
+      <img src="/assets/devices-still.webp" width="715" height="533" alt="" decoding="async" fetchpriority="high" />
     </div>
   </a>
-  <figcaption><a href={`/progetti/${project.slug}/`}>{project.name}</a><span>Sito per uno studio di cosmetologia</span></figcaption>
+  <figcaption><a href={`/progetti/${project.slug}/`}>{project.name} <span aria-hidden="true">↗</span></a><span>Progetto cliente</span></figcaption>
 </figure>
 
 <script>
@@ -37,7 +36,8 @@ const project = works[0];
           if (desktop.matches) stop = release;
           else release?.();
         }
-      } catch {
+      } catch (error) {
+        if (import.meta.env.DEV) console.error(error);
         // The layout already contains the screenshot version of the hero.
       } finally {
         loading = false;

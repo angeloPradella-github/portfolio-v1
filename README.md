@@ -19,7 +19,9 @@ Il server di sviluppo apre su `http://localhost:4321/`. La build statica finisce
 
 I dati delle schede sono in `src/lib/projects.ts`. Ogni lavoro in `works` genera una pagina in `/progetti/` ed entra nella sitemap. Le voci in `templates` generano pagine dimostrative con `noindex`. I relativi HTML sono in `public/demo/`. Descrizioni, contatti e collegamenti principali sono già nell'HTML della build.
 
-La Home carica la scena Three.js quando la hero è visibile, con schermo da almeno 1024 px, puntatore preciso e preferenza di movimento standard. Il browser può mostrare le schermate statiche in assenza di WebGL 2, con risparmio dati o su touch. Lo schermo intero del visualizzatore usa l'API del browser quando disponibile e un dialogo esteso al viewport come alternativa.
+La Home carica la scena Three.js quando la hero è visibile, con schermo da almeno 1024 px, puntatore preciso e preferenza di movimento standard. Il primo fotogramma WebP viene dal render della stessa scena. Rimane visibile in assenza di WebGL 2, con risparmio dati o su touch. Le due sagome restano in volumi separati per tutta l'animazione. I crediti per modelli e decoder sono in [credits-3d.txt](public/assets/credits-3d.txt).
+
+La scheda Studio Barbara T nella Home e nell'archivio mostra tre viste reali del progetto. I comandi funzionano con puntatore, tocco e tastiera. Il visualizzatore dei template usa l'API di schermo intero quando disponibile e un dialogo esteso al viewport come alternativa.
 
 ## Pubblicazione
 

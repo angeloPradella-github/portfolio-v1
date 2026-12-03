@@ -1,11 +1,13 @@
 ---
 import type { Project } from '../lib/projects';
-interface Props { project: Project; featured?: boolean; priority?: boolean; section?: 'progetti' | 'template' }
-const { project, featured = false, priority = false, section = 'progetti' } = Astro.props;
+interface Props { project: Project; section?: 'progetti' | 'template' }
+const { project, section = 'progetti' } = Astro.props;
 ---
-<article class:list={['work-card', { 'work-lead': featured }]} data-reveal>
+<article class="work-card" data-project={project.slug} data-reveal>
   <a href={`/${section}/${project.slug}/`}>
-    <figure class="work-image"><img src={project.cover} width="1440" height="960" alt={project.alt} loading={priority ? 'eager' : 'lazy'} fetchpriority={priority ? 'high' : undefined} decoding="async" /></figure>
+    <figure class="work-image">
+      <span class="work-art" aria-hidden="true"><img src={project.cover} width="1440" height="960" alt="" loading="lazy" decoding="async" /></span>
+    </figure>
     <div class="work-caption">
       <div><p class="eyebrow">{project.category}</p><h3>{project.name}</h3><p class="work-summary">{project.summary}</p></div>
       <span class="arrow" aria-hidden="true">↗</span>

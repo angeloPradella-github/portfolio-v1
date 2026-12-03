@@ -1,0 +1,23 @@
+MODELLI 3D
+
+Apple iPhone 15 Pro Max Black di polyman Studio
+https://sketchfab.com/3d-models/apple-iphone-15-pro-max-black-df17520841214c1792fb8a44c6783ee7
+
+Macbook Pro 13 inch 2020 di timblewee
+https://sketchfab.com/3d-models/macbook-pro-13-inch-2020-efab224280fd4c3993c808107f7c0b38
+
+Entrambi distribuiti con licenza Creative Commons Attribution 4.0 International
+https://creativecommons.org/licenses/by/4.0/
+
+I modelli provengono dalla scena adattata da Palash Bansal per Codrops.
+https://tympanus.net/codrops/2024/08/07/interactive-3d-device-showcase-with-threepipe/
+https://asset-samples.threepipe.org/demos/tabletop_macbook_iphone.glb
+
+Per il portfolio sono state ridimensionate le texture e rimosse le animazioni
+originali. Inquadratura, illuminazione, nuovi movimenti e schermate sono stati
+realizzati per questa integrazione.
+
+DECODER DRACO
+
+Google Draco, licenza Apache 2.0. Testo completo in draco/LICENSE.
+https://github.com/google/draco
