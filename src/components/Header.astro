@@ -8,9 +8,10 @@ const path = Astro.url.pathname;
     <span>Menu</span><span class="menu-icon" aria-hidden="true"></span>
   </button>
   <nav id="menu-principale" aria-label="Principale">
+    <a href="/servizi/" aria-current={path === '/servizi/' ? 'page' : undefined}>Servizi</a>
     <a href="/progetti/" aria-current={path.startsWith('/progetti/') || path.startsWith('/template/') ? 'page' : undefined}>Progetti</a>
-    <a href="/profilo/" aria-current={path === '/profilo/' ? 'page' : undefined}>Profilo</a>
-    <a class="nav-contact" href="/#contacts">Contatti <span aria-hidden="true">↗</span></a>
+    <a href="/profilo/" aria-current={path.startsWith('/profilo/') ? 'page' : undefined}>Profilo</a>
+    <a class="nav-contact" href="/contatti/" aria-current={path === '/contatti/' ? 'page' : undefined}>Contatti <span aria-hidden="true">↗</span></a>
   </nav>
 </div></header>
 

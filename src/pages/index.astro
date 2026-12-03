@@ -7,15 +7,15 @@ import ProjectCard from '../components/ProjectCard.astro';
 import { identity } from '../lib/identity';
 import { works } from '../lib/projects';
 ---
-<Site title={`${identity.name} | Web developer a Trieste`} image={works[0].cover} person
-  description="Angelo G. Pradella, sviluppatore web full stack a Trieste. Progettazione di interfacce, realizzazione e rifacimento di siti web, SEO tecnica.">
+<Site title={`Siti web a Trieste | ${identity.name}`} image={works[0].cover} person
+  description="Realizzo e rifaccio siti web a Trieste per negozi, professionisti e piccole imprese. Sviluppo cataloghi, pannelli di gestione e seguo la SEO tecnica.">
   <section class="hero wrap" aria-labelledby="titolo">
     <div class="intro">
-      <p class="eyebrow intro-kicker" data-intro>{identity.name} · Trieste</p>
+      <p class="eyebrow intro-kicker" data-intro><span class="location-dot" aria-hidden="true"></span> Web Developer · Trieste</p>
       <h1 id="titolo" data-intro>Creo e rifaccio<br /> siti web<span class="accent">.</span></h1>
-      <p class="deck" data-intro>Sono uno sviluppatore web <span class="no-wrap">full stack</span> e mi appassiona progettare interfacce. Lavoro direttamente con chi mi affida il suo sito, dalla prima idea alla pubblicazione e alla SEO.</p>
+      <p class="deck" data-intro>Sono {identity.name}, perito informatico e sviluppatore web full stack. Progetto interfacce e sviluppo siti per negozi, professionisti e piccole imprese. Mi occupo anche dei pannelli per gestire prodotti e richieste e della SEO per farti trovare su Google.</p>
       <div class="actions" data-intro>
-        <a class="button primary" href="#contacts">Parliamo del tuo sito <span aria-hidden="true">↗</span></a>
+        <a class="button primary" href="/contatti/">Parliamo del tuo sito <span aria-hidden="true">↗</span></a>
         <a class="text-link" href="/progetti/">Guarda i lavori <span aria-hidden="true">↘</span></a>
       </div>
     </div>
@@ -31,8 +31,8 @@ import { works } from '../lib/projects';
   </section>
 
   <section class="wrap home-profile" id="about" data-reveal>
-    <div><p class="eyebrow">Profilo</p><h2>Dal primo confronto al sito online.</h2></div>
-    <div id="skills"><p>Progetto e sviluppo siti nuovi e rifacimenti. Mi interessa capire da subito come lavora il cliente e cosa deve poter fare chi visita il sito, da telefono e da computer.</p><a class="text-link" href="/profilo/">Il mio percorso <span aria-hidden="true">↗</span></a></div>
+    <p class="eyebrow">Profilo</p><h2>Dal primo confronto al sito online.</h2>
+    <div id="skills"><p>Parto da come lavori e da cosa devono trovare i tuoi clienti. Poi progetto le pagine, sviluppo il sito e preparo la pubblicazione, compresa la verifica su Google.</p><a class="text-link" href="/servizi/">Siti e pannelli di gestione <span aria-hidden="true">↗</span></a></div>
   </section>
   <Contact />
 </Site>

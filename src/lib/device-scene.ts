@@ -155,13 +155,15 @@ export async function mountDeviceScene(host: HTMLElement): Promise<(() => void) 
     time = now;
     const laptopGoal = Number(hovered === 0);
     const phoneGoal = Number(hovered === 1);
-    laptopFocus = MathUtils.damp(laptopFocus, laptopGoal, 13, dt);
-    phoneFocus = MathUtils.damp(phoneFocus, phoneGoal, 13, dt);
+    laptopFocus = MathUtils.damp(laptopFocus, laptopGoal, 10.5, dt);
+    phoneFocus = MathUtils.damp(phoneFocus, phoneGoal, 10.5, dt);
     entrance = MathUtils.damp(entrance, 0, 9, dt);
-    laptop.group.position.set(-1.06 - laptopFocus * .13, -1.30 + entrance * .18, laptopFocus * .45);
-    laptop.group.rotation.set(.025, .17 - laptopFocus * .085, .015);
-    phone.group.position.set(2.13 + laptopFocus * .24, -1.30 + entrance * .32, .52 + phoneFocus * .55 - laptopFocus * .17);
-    phone.group.rotation.set(.045, -.21 + phoneFocus * .12, -.046 + phoneFocus * .028);
+    const laptopCenter = MathUtils.smoothstep(laptopFocus, .14, 1);
+    const phoneCenter = MathUtils.smoothstep(phoneFocus, .22, 1);
+    laptop.group.position.set(-.98 + laptopCenter * 1.04 - phoneFocus * 1.52, -1.30 + entrance * .18 - laptopCenter * .25, laptopFocus * 4.68 - phoneFocus * .82);
+    laptop.group.rotation.set(.025 - laptopCenter * .025, .17 - laptopCenter * .15, .015 * (1 - laptopCenter));
+    phone.group.position.set(2.13 - laptopCenter * .68 - phoneCenter * 2.08, -1.30 + entrance * .32 + phoneCenter * .52 - laptopFocus * .20, .52 + phoneFocus * 3.18 - laptopFocus * 1.14);
+    phone.group.rotation.set(.045 * (1 - phoneCenter), -.21 + phoneCenter * .21, -.046 * (1 - phoneCenter));
 
     // Keep the physical volumes apart for every intermediate pose, even on a reversed hover.
     laptop.group.updateMatrix();
@@ -169,9 +171,10 @@ export async function mountDeviceScene(host: HTMLElement): Promise<(() => void) 
     laptopBounds.copy(laptop.bounds).applyMatrix4(laptop.group.matrix);
     phoneBounds.copy(phone.bounds).applyMatrix4(phone.group.matrix);
     const space = phoneBounds.min.x - laptopBounds.max.x;
-    const correction = Math.max(0, .14 - space);
+    const depth = Math.max(phoneBounds.min.z - laptopBounds.max.z, laptopBounds.min.z - phoneBounds.max.z);
+    const correction = Math.max(0, .14 - space) * (1 - MathUtils.smoothstep(depth, .14, .67));
     phone.group.position.x += correction;
-    if (import.meta.env.DEV) host.dataset.deviceGap = (space + correction).toFixed(3);
+    if (import.meta.env.DEV) host.dataset.deviceGap = Math.max(space + correction, depth).toFixed(3);
 
     renderer.render(scene, camera);
     if (entrance > .002 || Math.abs(laptopFocus - laptopGoal) > .002 || Math.abs(phoneFocus - phoneGoal) > .002) {
@@ -191,7 +194,7 @@ export async function mountDeviceScene(host: HTMLElement): Promise<(() => void) 
     const height = host.clientHeight;
     if (!width || !height) return;
     camera.aspect = width / height;
-    camera.zoom = MathUtils.clamp(camera.aspect / 1.34, 1, 1.27);
+    camera.zoom = MathUtils.clamp(camera.aspect / 1.34, 1, 1.18);
     camera.updateProjectionMatrix();
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
     renderer.setSize(width, height, false);
@@ -209,7 +212,15 @@ export async function mountDeviceScene(host: HTMLElement): Promise<(() => void) 
   canvas.addEventListener('webglcontextlost', dispose, { signal: signals.signal });
   host.addEventListener('pointermove', event => {
     const bounds = canvas.getBoundingClientRect();
-    pointer.set((event.clientX - bounds.left) / bounds.width * 2 - 1, 1 - (event.clientY - bounds.top) / bounds.height * 2);
+    const x = (event.clientX - bounds.left) / bounds.width;
+    const y = (event.clientY - bounds.top) / bounds.height;
+    if (hovered !== -1) {
+      if (y < .07 || y > .93) setHover(-1);
+      else if (hovered === 0 && x > .72) setHover(1);
+      else if (hovered === 1 && x < .55) setHover(0);
+      return;
+    }
+    pointer.set(x * 2 - 1, 1 - y * 2);
     ray.setFromCamera(pointer, camera);
     const hit = ray.intersectObjects(displays, false)[0];
     setHover(hit ? displays.indexOf(hit.object as typeof laptop.screen) : -1);

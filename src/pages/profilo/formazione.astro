@@ -1,0 +1,17 @@
+---
+import Site from '../../layouts/Site.astro';
+import ProfileNavigation from '../../components/ProfileNavigation.astro';
+---
+<Site title="Formazione | Angelo G. Pradella" description="Diploma informatico a Trieste e formazione nello sviluppo web full stack di Angelo G. Pradella.">
+  <header class="wrap page-head profile-heading">
+    <ProfileNavigation />
+    <div class="profile-hero"><h1 data-intro>Formazione<span class="accent">.</span></h1><p class="deck" data-intro>Il mio percorso parte dall’informatica e prosegue con lo sviluppo di applicazioni web, dalle interfacce alla gestione dei dati.</p></div>
+  </header>
+  <div class="wrap profile-flow education" data-reveal>
+    <ol class="education-list">
+      <li><div><p class="eyebrow">2021 · Trieste</p><h2>Diploma di Perito informatico</h2><p>Ho acquisito le basi di programmazione e informatica su cui ho costruito il mio percorso nel web. Durante la formazione ho realizzato anche progetti con Arduino, Raspberry Pi e Python.</p></div></li>
+      <li><div><p class="eyebrow">2022–2023</p><h2>Formazione Full Stack · Aulab</h2><p>Ho approfondito lo sviluppo di applicazioni web e chiuso il corso con un progetto di gruppo in Laravel. Il lavoro comprendeva interfaccia, dati e funzioni per pubblicare e consultare annunci.</p><a class="text-link" href="/progetti/presto/">Il progetto Design Presto <span aria-hidden="true">↗</span></a></div></li>
+      <li><div><p class="eyebrow">2023 · 500 ore</p><h2>Training on the job · Betacom</h2><p>Ho lavorato su progetti Java Enterprise con architettura a strati. Il percorso ha coperto front end, back end, progettazione con design pattern e sviluppo del database in MySQL.</p></div></li>
+    </ol>
+  </div>
+</Site>

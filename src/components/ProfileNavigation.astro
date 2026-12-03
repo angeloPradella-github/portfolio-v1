@@ -1,0 +1,11 @@
+---
+const pages = [
+  { href: '/profilo/', label: 'Profilo' },
+  { href: '/profilo/formazione/', label: 'Formazione' },
+  { href: '/profilo/competenze/', label: 'Competenze' },
+  { href: '/profilo/metodo/', label: 'Metodo' },
+];
+---
+<nav class="profile-navigation" aria-label="Pagine del profilo">
+  {pages.map(page => <a href={page.href} aria-current={Astro.url.pathname === page.href ? 'page' : undefined}>{page.label}</a>)}
+</nav>

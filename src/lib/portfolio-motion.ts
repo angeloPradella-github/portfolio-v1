@@ -1,3 +1,9 @@
+export function moveSegment(track: HTMLElement | null, index: number) {
+  if (!track) return;
+  track.style.setProperty('--segment-index', String(index));
+  track.dataset.segmentReady = '';
+}
+
 export function setupCaseSpotlight(spotlight: HTMLElement) {
   const controls = spotlight.querySelector<HTMLElement>('.case-controls');
   const info = spotlight.querySelector<HTMLElement>('[data-case-note]');
@@ -35,10 +41,12 @@ export function setupCaseSpotlight(spotlight: HTMLElement) {
 export function setupArchive(archive: HTMLElement) {
   const links = Array.from(archive.querySelectorAll<HTMLAnchorElement>('[data-archive-link]'));
   const panels = Array.from(archive.querySelectorAll<HTMLElement>('[data-archive-panel]'));
+  const track = archive.querySelector<HTMLElement>('.segments');
 
   function display(hash: string) {
     const current = panels.find(panel => `#${panel.id}` === hash) ?? panels[0];
     panels.forEach(panel => { panel.hidden = panel !== current; });
+    moveSegment(track, panels.indexOf(current));
     links.forEach(link => {
       if (link.hash === `#${current.id}`) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');

@@ -1,0 +1,35 @@
+---
+import Site from '../layouts/Site.astro';
+import { identity } from '../lib/identity';
+const emailHref = `mailto:${identity.email}?subject=${encodeURIComponent('Un sito per la mia attività')}`;
+---
+<Site title="Contatti | Angelo G. Pradella, web developer a Trieste" description="Contatta Angelo G. Pradella per un sito nuovo, un rifacimento o un pannello di gestione per la tua attività.">
+  <section class="wrap contact-page">
+    <div>
+      <p class="eyebrow" data-intro>Angelo G. Pradella · Trieste</p>
+      <h1 data-intro>Parliamo del tuo progetto<span class="accent">.</span></h1>
+      <p class="deck" data-intro>Raccontami che attività hai, cosa ti serve e se hai già un sito. Se stai valutando un rifacimento, mandami anche il link.</p>
+    </div>
+    <div class="contact-address" data-intro>
+      <h2>Scrivimi via email</h2>
+      <a class="contact-email" href={emailHref}>{identity.email}</a>
+      <div class="actions"><a class="button primary" href={emailHref}>Apri la mail <span aria-hidden="true">↗</span></a><button type="button" class="copy-email" data-copy-address={identity.email} hidden>Copia indirizzo</button></div>
+      <p role="status" class="copy-status" data-copy-status></p>
+    </div>
+  </section>
+</Site>
+<script>
+  const button = document.querySelector<HTMLButtonElement>('[data-copy-address]');
+  const status = document.querySelector('[data-copy-status]');
+  if (button && status && navigator.clipboard) {
+    button.hidden = false;
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(button.dataset.copyAddress || '');
+        status.textContent = 'Indirizzo copiato.';
+      } catch {
+        status.textContent = 'Puoi selezionare e copiare l’indirizzo qui sopra.';
+      }
+    });
+  }
+</script>

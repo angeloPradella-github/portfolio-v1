@@ -19,7 +19,7 @@ const views = [
     <a class="case-stage" href={`/progetti/${project.slug}/`} aria-label={`Apri ${project.name}`}>
       {views.map((view, index) => <div class="case-view" data-case-view={index} data-current={index === 0 ? 'true' : undefined} aria-hidden={index > 0 ? 'true' : undefined}>
         <img class="case-desktop" src={view.desktop} srcset={index === 0 ? `/assets/barbara-760.webp 760w, ${view.desktop} 1440w` : undefined} sizes={index === 0 ? '(max-width: 700px) 73vw, 44vw' : undefined} width="1440" height="960" alt={`${view.label} di Studio Barbara T su computer`} loading={priority && index === 0 ? 'eager' : 'lazy'} fetchpriority={priority && index === 0 ? 'high' : undefined} decoding="async" />
-        <img class="case-phone" src={view.mobile} width="390" height="844" alt="" loading="lazy" decoding="async" />
+        <span class="case-phone" aria-hidden="true"><img src={view.mobile} width="390" height="844" alt="" loading="lazy" decoding="async" /></span>
       </div>)}
       <span class="case-stage-action" aria-hidden="true">Apri il progetto ↗</span>
     </a>

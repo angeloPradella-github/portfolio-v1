@@ -1,0 +1,10 @@
+---
+import type { Project } from '../lib/projects';
+interface Props { video: NonNullable<Project['video']>; name: string }
+const { video, name } = Astro.props;
+---
+<div class="project-video" data-preview-video={video.id} data-start={video.start} data-end={video.end} data-title={name} aria-hidden="true"></div>
+<script>
+  import { setupProjectVideo } from '../lib/project-video';
+  document.querySelectorAll<HTMLElement>('[data-video-preview]').forEach(setupProjectVideo);
+</script>

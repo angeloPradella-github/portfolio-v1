@@ -1,17 +1,25 @@
 ---
 import Site from '../layouts/Site.astro';
 import Contact from '../components/Contact.astro';
+import ProfileNavigation from '../components/ProfileNavigation.astro';
 import { identity } from '../lib/identity';
+const sections = [
+  { title: 'Formazione', href: '/profilo/formazione/', description: 'Il diploma da perito informatico e il percorso nello sviluppo full stack.' },
+  { title: 'Competenze', href: '/profilo/competenze/', description: 'Le tecnologie che uso per progettare interfacce, siti e pannelli di gestione.' },
+  { title: 'Metodo', href: '/profilo/metodo/', description: 'Come passo dalle esigenze di un’attività al sito pubblicato e verificato.' },
+];
 ---
-<Site title="Profilo e formazione | Angelo G. Pradella" person
-  description="Formazione, competenze e modo di lavorare di Angelo G. Pradella, web developer full stack a Trieste.">
-  <header class="wrap page-head"><p class="eyebrow">{identity.name} · Trieste</p><h1>Profilo<span class="accent">.</span></h1>
-    <p class="deck">Perito informatico, con una formazione nello sviluppo web full stack e una passione per la progettazione di interfacce ed esperienze digitali.</p>
+<Site title="Profilo | Angelo G. Pradella, web developer" person
+  description="Il percorso e il metodo di Angelo G. Pradella, web developer a Trieste per negozi, professionisti e piccole imprese.">
+  <header class="wrap page-head profile-heading">
+    <ProfileNavigation />
+    <div class="profile-hero">
+      <div><p class="eyebrow" data-intro>Web Developer · Trieste</p><h1 data-intro>{identity.name}<span class="accent">.</span></h1></div>
+      <p class="deck" data-intro>Ho una formazione informatica e mi occupo di sviluppo web full stack. Mi interessa tenere insieme il sito che vedono i clienti e gli strumenti che servono a chi lo gestisce.</p>
+    </div>
   </header>
-  <div class="wrap profile-flow">
-    <section class="profile-row" data-reveal><h2>Formazione</h2><div><h3>Diploma di Perito informatico</h3><p>Le basi di informatica e programmazione da cui sono partito.</p><h3>Corso di sviluppo Full Stack</h3><p>Ho approfondito lo sviluppo front end e back end, le applicazioni dinamiche e il lavoro in team.</p><a class="text-link" href={identity.curriculum}>Leggi il curriculum <span aria-hidden="true">↗</span></a></div></section>
-    <section class="profile-row" data-reveal><h2>Come lavoro</h2><div><h3>Interfacce e sviluppo</h3><p>Lavoro direttamente con chi mi affida il progetto. Parto da quello che il sito deve permettere di fare e seguo il percorso dalla progettazione alla pubblicazione.</p><h3>SEO</h3><p>Curo struttura delle pagine, contenuti e SEO tecnica. Dopo la pubblicazione, Search Console aiuta a capire quali pagine Google trova e da quali ricerche arrivano le visite.</p></div></section>
-    <section class="profile-row" data-reveal><h2>Strumenti</h2><div><p>Per le interfacce uso HTML, CSS, JavaScript e TypeScript, con Astro, React o Angular in base al progetto. Sul back end ho lavorato con PHP e Laravel, Java e Spring, e con database relazionali.</p><a class="text-link" href="/progetti/">Vedi come li ho usati <span aria-hidden="true">↗</span></a></div></section>
-  </div>
+  <section class="wrap profile-directory" aria-label="Approfondimenti sul profilo">
+    {sections.map(section => <article data-reveal><a href={section.href}><div><h2>{section.title}</h2><p>{section.description}</p></div><span class="arrow" aria-hidden="true">↗</span></a></article>)}
+  </section>
   <Contact />
 </Site>

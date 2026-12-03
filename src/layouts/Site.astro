@@ -2,6 +2,7 @@
 import Header from '../components/Header.astro';
 import { identity } from '../lib/identity';
 import '../styles/site.css';
+import '../styles/pages.css';
 
 interface Props {
   title: string;
@@ -47,10 +48,12 @@ const profile = {
     <a class="skip" href="#contenuto">Vai al contenuto</a>
     <Header />
     <main id="contenuto"><slot /></main>
-    <footer class="wrap site-footer">
-      <a class="identity" href="/">{identity.name}<span aria-hidden="true">.</span></a>
-      <span>Trieste, Italia</span>
-      <div><a href={identity.linkedin}>LinkedIn</a><a href={identity.github}>GitHub</a><a href="/assets/credits-3d.txt">Crediti 3D</a></div>
+    <footer class="site-footer">
+      <div class="wrap footer-grid">
+        <div><p class="eyebrow">Web Developer · Trieste</p><a class="footer-name" href="/">{identity.name}<span aria-hidden="true">.</span></a></div>
+        <nav aria-label="Navigazione a piè di pagina"><a href="/servizi/">Servizi</a><a href="/progetti/">Progetti</a><a href="/profilo/">Profilo</a><a href="/contatti/">Contatti</a></nav>
+        <div class="footer-contact"><a href={`mailto:${identity.email}`}>{identity.email}</a><div class="footer-social"><a href={identity.linkedin}>LinkedIn</a><a href={identity.github}>GitHub</a><a href="/assets/credits-3d.txt">Crediti 3D</a></div></div>
+      </div>
     </footer>
   </body>
 </html>

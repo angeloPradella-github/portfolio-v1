@@ -9,10 +9,10 @@ import { works, templates } from '../../lib/projects';
   description="Siti web e applicazioni di Angelo G. Pradella, da Studio Barbara T a BrainBeats.ai. Esplora i progetti e prova i template.">
   <div class="archive" data-archive>
     <header class="wrap page-head archive-head">
-      <div class="archive-title"><h1 data-intro>Progetti<span class="accent">.</span></h1><p class="deck" data-intro>Esplora i siti che ho realizzato e prova come potrebbe funzionare quello della tua attività.</p></div>
-      <nav class="archive-switch" aria-label="Sezioni dei progetti" data-intro>
-        <a href="#lavori" data-archive-link><span>In evidenza</span><span class="switch-arrow" aria-hidden="true">↗</span></a>
-        <a href="#template" data-archive-link><span>Template</span><span class="switch-arrow" aria-hidden="true">↗</span></a>
+      <div class="archive-title"><h1 data-intro>Progetti<span class="accent">.</span></h1><p class="deck" data-intro>Esplora i miei lavori o prova i template per vedere come potrebbe funzionare un sito per la tua attività, su computer e telefono.</p></div>
+      <nav class="archive-switch segments" aria-label="Sezioni dei progetti" data-intro>
+        <a href="#lavori" data-archive-link><span>In evidenza</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="4" y="5" width="12" height="10" rx="1"/><path d="M8 19h11a1 1 0 0 0 1-1V9"/></svg></a>
+        <a href="#template" data-archive-link><span>Template</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 9h18m-12 0v10"/></svg></a>
       </nav>
     </header>
     <section class="wrap section-block archive-panel" id="lavori" aria-labelledby="lavori-heading" data-archive-panel>
@@ -21,7 +21,7 @@ import { works, templates } from '../../lib/projects';
       <div class="work-grid related-work">{works.slice(1).map(project => <ProjectCard project={project} />)}</div>
     </section>
     <section class="wrap section-block archive-panel" id="template" aria-labelledby="template-heading" data-archive-panel>
-      <div class="section-title"><h2 id="template-heading">Template da provare<span class="accent">.</span></h2></div>
+      <div class="section-title"><div><h2 id="template-heading">Siti dimostrativi<span class="accent">.</span></h2><p class="work-summary">Apri un esempio per provare le pagine come farebbe un cliente. I contenuti illustrano il tipo di sito che si può creare per quell’attività.</p></div></div>
       <div class="work-grid">{templates.map(project => <ProjectCard project={project} section="template" />)}</div>
     </section>
   </div>

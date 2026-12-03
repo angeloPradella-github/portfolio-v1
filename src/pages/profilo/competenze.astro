@@ -1,0 +1,41 @@
+---
+import Site from '../../layouts/Site.astro';
+import ProfileNavigation from '../../components/ProfileNavigation.astro';
+const groups = [
+  { key: 'front', label:'Front end', title:'Le pagine che usano i clienti', description:'Progetto interfacce leggibili su telefono e computer. Per le interazioni scelgo gli strumenti in base a quello che deve fare la pagina.', tools:['HTML','CSS','JavaScript','TypeScript','Astro','React','Angular'], work:'/progetti/studio-barbara-t/', workLabel:'Interfaccia di Studio Barbara T' },
+  { key: 'back', label:'Back end', title:'I contenuti e chi li gestisce', description:'Realizzo la parte che permette di organizzare i dati, aggiornare i contenuti e offrire funzioni riservate a chi gestisce il sito.', tools:['PHP','Laravel','Java','Spring','SQL','Cloudflare D1'], work:'/progetti/presto/', workLabel:'Portale Design Presto' },
+  { key: 'seo', label:'SEO', title:'Pagine che Google può leggere', description:'Organizzo la struttura, gli indirizzi e i collegamenti interni. Dopo il lancio uso Search Console per verificare la scansione e capire quali pagine ricevono visite dalla ricerca.', tools:['Search Console','Sitemap XML','Dati strutturati','Prestazioni web'], work:'/profilo/metodo/#pubblicazione', workLabel:'Come preparo una pubblicazione' },
+];
+---
+<Site title="Competenze web | Angelo G. Pradella" description="Competenze front end, back end e SEO di Angelo G. Pradella, con esempi dai suoi progetti.">
+  <header class="wrap page-head profile-heading">
+    <ProfileNavigation />
+    <div class="profile-hero"><h1 data-intro>Competenze<span class="accent">.</span></h1><p class="deck" data-intro>Esplora gli strumenti che uso per costruire un sito, gestirne i contenuti e prepararlo alla ricerca.</p></div>
+  </header>
+  <section class="wrap skills section-block" data-skill-browser aria-label="Ambiti di lavoro">
+    <div class="segments skills-switch" role="group" aria-label="Scegli un ambito" hidden>
+      {groups.map((group, index) => <button type="button" data-skill-button={group.key} aria-pressed={index===0 ? 'true' : 'false'}>{group.label}</button>)}
+    </div>
+    {groups.map(group => <section class="skill-panel" data-skill-panel={group.key} aria-labelledby={`skill-${group.key}`}>
+      <div><p class="eyebrow">{group.label}</p><h2 id={`skill-${group.key}`}>{group.title}</h2><p>{group.description}</p><a class="text-link" href={group.work}>{group.workLabel} <span aria-hidden="true">↗</span></a></div>
+      <ul class="skill-tools" aria-label="Strumenti utilizzati">{group.tools.map(tool => <li>{tool}</li>)}</ul>
+    </section>)}
+  </section>
+</Site>
+<script>
+  import { moveSegment } from '../../lib/portfolio-motion';
+  const browser = document.querySelector<HTMLElement>('[data-skill-browser]');
+  const track = browser?.querySelector<HTMLElement>('.segments');
+  if (browser && track) {
+    const buttons = Array.from(track.querySelectorAll<HTMLButtonElement>('[data-skill-button]'));
+    const panels = Array.from(browser.querySelectorAll<HTMLElement>('[data-skill-panel]'));
+    function select(index: number) {
+      moveSegment(track, index);
+      buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
+      panels.forEach((panel, i) => { panel.hidden = i !== index; });
+    }
+    select(0);
+    track.hidden = false;
+    buttons.forEach((button, index) => button.addEventListener('click', () => select(index)));
+  }
+</script>

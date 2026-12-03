@@ -8,7 +8,7 @@ export interface Project {
   sections: { title: string; text: string }[];
   mobile?: string;
   site?: string;
-  video?: string;
+  video?: { id: string; start: number; end: number };
   repo?: string;
   demo?: string;
 }
@@ -21,7 +21,7 @@ export const works: Project[] = [
     alt: 'Pagina iniziale del sito Studio Barbara T', site: 'https://studiobarbarat.it/',
     sections: [
       { title: 'Il progetto', text: 'Il sito raccoglie consulenze, trattamenti e prodotti. Ho lavorato alla direzione grafica, al sito pubblico e al pannello che permette allo studio di aggiornare i contenuti da sé.' },
-      { title: 'Il lavoro sulla SEO', text: 'Ho dato a consulenze e trattamenti pagine con un indirizzo proprio e collegamenti dalle sezioni pertinenti. Ho preparato metadati, sitemap e un controllo in Search Console per seguire scansione e indicizzazione.' },
+      { title: 'Il lavoro sulla SEO', text: 'Ho dato a consulenze e trattamenti pagine con un indirizzo proprio e collegamenti dalle sezioni pertinenti. Ho preparato metadati e sitemap e, dopo il lancio, ho verificato in Search Console che la Home fosse indicizzata.' },
     ],
   },
   {
@@ -35,7 +35,7 @@ export const works: Project[] = [
     slug: 'presto', name: 'Design Presto', category: 'Portale di annunci · Progetto di gruppo',
     summary: 'Un portale per consultare e pubblicare annunci, progettato e sviluppato in team.',
     cover: '/assets/presto.webp', alt: 'Home del portale di annunci Design Presto',
-    video: 'wJjnfwaC15Q', repo: 'https://gitlab.com/hackademy-62/stuckonthecode',
+    video: { id: 'wJjnfwaC15Q', start: 28, end: 42 },
     sections: [{ title: 'Il progetto', text: 'Abbiamo realizzato il portale con Laravel. La registrazione mostra l’interfaccia del catalogo e il funzionamento del progetto.' }],
   },
   {

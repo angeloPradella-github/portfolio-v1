@@ -1,0 +1,17 @@
+---
+import Site from '../../layouts/Site.astro';
+import ProfileNavigation from '../../components/ProfileNavigation.astro';
+import Contact from '../../components/Contact.astro';
+---
+<Site title="Come lavoro | Angelo G. Pradella" description="Dal primo confronto alla pubblicazione di un sito web per un’attività, con revisione dei contenuti, sviluppo e verifiche SEO.">
+  <header class="wrap page-head profile-heading">
+    <ProfileNavigation />
+    <div class="profile-hero"><h1 data-intro>Come lavoro<span class="accent">.</span></h1><p class="deck" data-intro>Un sito per un negozio e un pannello di gestione hanno esigenze diverse. Prima di scegliere la tecnologia, voglio capire che lavoro deve fare.</p></div>
+  </header>
+  <div class="wrap profile-flow method-flow">
+    <section class="profile-row" data-reveal><h2>Capire cosa serve</h2><p>Mi racconti la tua attività, chi arriva sul sito e quali informazioni cerca. In un rifacimento parto anche dalle pagine già pubblicate e da ciò che vuoi cambiare.</p></section>
+    <section class="profile-row" data-reveal><h2>Progettare e provare</h2><p>Organizzo i contenuti e preparo un’anteprima. La proviamo su telefono e computer e sistemiamo i passaggi che le persone useranno di più, come trovare un prodotto o inviare una richiesta.</p></section>
+    <section class="profile-row" id="pubblicazione" data-reveal><h2>Pubblicare e verificare</h2><div><p>Controllo indirizzi, prestazioni e sitemap. Se sostituiamo un sito già online, mantengo gli indirizzi utili o preparo i reindirizzamenti. Dopo il lancio verifico in Search Console quali pagine Google trova.</p><a class="text-link" href="/progetti/studio-barbara-t/">Guarda il caso Studio Barbara T <span aria-hidden="true">↗</span></a></div></section>
+  </div>
+  <Contact />
+</Site>

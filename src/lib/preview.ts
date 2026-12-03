@@ -1,3 +1,5 @@
+import { moveSegment } from './portfolio-motion';
+
 export function setupPreview(viewer: HTMLElement) {
   const stage = viewer.querySelector<HTMLElement>('[data-preview-stage]')!;
   const device = viewer.querySelector<HTMLElement>('[data-preview-device]')!;
@@ -39,6 +41,8 @@ export function setupPreview(viewer: HTMLElement) {
   function setFormat(next: string) {
     format = next;
     formats.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.format === format)));
+    viewer.dataset.format = format;
+    moveSegment(viewer.querySelector<HTMLElement>('.viewer-switch'), format === 'mobile' ? 1 : 0);
     if (image) image.src = (format === 'mobile' ? viewer.dataset.mobile : viewer.dataset.desktop) || image.src;
     resize();
   }

@@ -1,12 +1,14 @@
 ---
 import type { Project } from '../lib/projects';
+import ProjectVideo from './ProjectVideo.astro';
 interface Props { project: Project; section?: 'progetti' | 'template' }
 const { project, section = 'progetti' } = Astro.props;
 ---
 <article class="work-card" data-project={project.slug} data-reveal>
   <a href={`/${section}/${project.slug}/`}>
-    <figure class="work-image">
+    <figure class="work-image" data-video-preview={project.video ? '' : undefined}>
       <span class="work-art" aria-hidden="true"><img src={project.cover} width="1440" height="960" alt="" loading="lazy" decoding="async" /></span>
+      {project.video && <ProjectVideo video={project.video} name={project.name} />}
     </figure>
     <div class="work-caption">
       <div><p class="eyebrow">{project.category}</p><h3>{project.name}</h3><p class="work-summary">{project.summary}</p></div>
