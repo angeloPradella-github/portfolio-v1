@@ -32,14 +32,20 @@ const skills = [
           <p>Perito informatico, sviluppo full stack</p>
         </div>
       </div>
-      <div class="landing-wrap reel-shell">
+      <div class="reel-shell">
         <ul class="landing-reel" role="list" aria-label="Anteprime dei progetti">
+          <li class="reel-wing reel-wing-start" aria-hidden="true">
+            <img src="/assets/barbara-display-mobile.webp" alt="" decoding="async" />
+          </li>
           {featured.map((project, index) => <li data-reel-item={project.slug}>
             <a href={`/progetti/${project.slug}/`}>
               <img src={index === 0 ? '/assets/barbara-760.webp' : project.cover} alt="" decoding="async" />
               <span>{project.name}<span aria-hidden="true">↗</span></span>
             </a>
           </li>)}
+          <li class="reel-wing reel-wing-end" aria-hidden="true">
+            <img src="/assets/smartwatch.webp" alt="" decoding="async" />
+          </li>
         </ul>
       </div>
       <div class="landing-wrap landing-offer">
