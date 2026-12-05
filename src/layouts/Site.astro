@@ -10,8 +10,9 @@ interface Props {
   image?: string;
   noindex?: boolean;
   person?: boolean;
+  editorial?: boolean;
 }
-const { title, description, image, noindex = false, person = false } = Astro.props;
+const { title, description, image, noindex = false, person = false, editorial = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const indexable = !noindex && !import.meta.env.DEV && (!process.env.CONTEXT || process.env.CONTEXT === 'production');
 const socialImage = image && new URL(image, Astro.site);
@@ -46,7 +47,7 @@ const profile = {
   </head>
   <body>
     <a class="skip" href="#contenuto">Vai al contenuto</a>
-    <Header />
+    <Header editorial={editorial} />
     <main id="contenuto"><slot /></main>
     <footer class="site-footer">
       <div class="wrap footer-grid">

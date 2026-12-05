@@ -1,48 +1,126 @@
 ---
 import Site from '../layouts/Site.astro';
-import Contact from '../components/Contact.astro';
-import DeviceHero from '../components/DeviceHero.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import { identity } from '../lib/identity';
 import { works } from '../lib/projects';
+import '../styles/landing.css';
+
 const featuredSlugs = new Set(['studio-barbara-t', 'brainbeats', 'presto', 'smartwatch']);
 const featured = works.filter(project => featuredSlugs.has(project.slug));
-const services = [
-  { title: 'Un sito nuovo', text: 'Una vetrina per far vedere cosa offri, dal menu di un ristorante ai servizi di uno studio.' },
-  { title: 'Un rifacimento', text: 'Pagine più chiare da navigare su telefono, con attenzione agli indirizzi già presenti su Google.' },
-  { title: 'Un pannello di gestione', text: 'Uno spazio per aggiornare prodotti, contenuti e richieste in autonomia.' },
+const bio = [
+  { text: 'Sono Angelo, sviluppo siti da Trieste.' },
+  { text: ' Lavoro direttamente con chi ha un’attività', emphasis: true },
+  { text: ' e vuole far capire meglio quello che offre.' },
+  { text: ' Progetto le interfacce, scrivo il codice', emphasis: true },
+  { text: ' e seguo il sito fino alla pubblicazione.' },
+];
+const skills = [
+  { title: 'UX e UI', text: 'Organizzo le pagine attorno a ciò che i clienti devono trovare e fare.', tags: ['Navigazione', 'Design responsive'] },
+  { title: 'Sviluppo web', text: 'Realizzo siti, cataloghi e pannelli per chi aggiorna i contenuti.', tags: ['Astro', 'TypeScript', 'Laravel'] },
+  { title: 'SEO tecnica', text: 'Preparo struttura e metadati e controllo le pagine dopo il lancio.', tags: ['Prestazioni', 'Search Console'] },
 ];
 ---
-<Site title={`Siti web a Trieste | ${identity.name}`} image={works[0].cover} person
+<Site title={`Siti web a Trieste | ${identity.name}`} image={works[0].cover} person editorial
   description="Realizzo e rifaccio siti web a Trieste per negozi, professionisti e piccole imprese. Sviluppo cataloghi, pannelli di gestione e seguo la SEO tecnica.">
-  <section class="hero wrap" aria-labelledby="titolo">
-    <div class="intro">
-      <p class="eyebrow intro-kicker" data-intro><span class="location-dot" aria-hidden="true"></span><span>{identity.name},</span> <span class="intro-city">Trieste</span></p>
-      <h1 id="titolo" data-intro>Web Developer <span class="hero-role">and UX and UI Designer<span class="accent" aria-hidden="true">.</span></span></h1>
-      <p class="deck" data-intro>Creo e rifaccio siti web per negozi, professionisti e piccole imprese. Progetto le interfacce, sviluppo pannelli per gestire prodotti e richieste e curo la SEO per farti trovare su Google.</p>
-      <div class="actions" data-intro>
-        <a class="button primary" href="/contatti/">Parliamo del tuo sito <span aria-hidden="true">↗</span></a>
-        <a class="text-link" href="#projects">Guarda i lavori <span aria-hidden="true">↘</span></a>
+  <div class="landing">
+    <section class="landing-opening" aria-labelledby="titolo">
+      <div class="landing-wrap landing-masthead">
+        <p data-intro class="landing-domain">angelogpradella<span>.it</span></p>
+        <div class="landing-identity" data-intro>
+          <p class="landing-location"><span aria-hidden="true"></span>Angelo G. Pradella, Trieste</p>
+          <h1 id="titolo">Sviluppatore front-end<br /> creativo e indipendente</h1>
+          <p>Perito informatico, sviluppo full stack</p>
+        </div>
       </div>
-    </div>
-    <DeviceHero />
-  </section>
+      <div class="landing-wrap reel-shell">
+        <ul class="landing-reel" role="list" aria-label="Anteprime dei progetti">
+          {featured.map((project, index) => <li data-reel-item={project.slug}>
+            <a href={`/progetti/${project.slug}/`}>
+              <img src={index === 0 ? '/assets/barbara-760.webp' : project.cover} alt="" decoding="async" />
+              <span>{project.name}<span aria-hidden="true">↗</span></span>
+            </a>
+          </li>)}
+        </ul>
+      </div>
+      <div class="landing-wrap landing-offer">
+        <h2 data-reveal>Progetto <em>siti su misura</em><span class="offer-linking"> e ripenso </span><span class="offer-existing">quelli che hai già</span><span class="accent">.</span></h2>
+        <div class="landing-offer-note" data-reveal>
+          <p>Per negozi, professionisti e piccole imprese. Dalle interfacce al codice, fino alla SEO e alla pubblicazione.</p>
+          <a class="landing-cta" href="/contatti/">Parliamo del tuo sito <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
 
-  <section class="work-section" id="projects" aria-labelledby="lavori">
-    <div class="wrap">
-      <div class="section-title" data-reveal><h2 id="lavori">Lavori in evidenza<span class="accent">.</span></h2><a class="text-link" href="/progetti/">Vedi i progetti <span aria-hidden="true">↗</span></a></div>
+    <figure class="landing-wrap landing-film" data-landing-film>
+      <div class="landing-film-window">
+        <video id="film-barbara" class="landing-film-media" src="/assets/barbara-home-visit.mp4" poster="/assets/barbara-home-poster.webp"
+          muted playsinline preload="none" aria-label="Breve visita al sito pubblico di Studio Barbara T"></video>
+        <button type="button" class="landing-film-control" aria-controls="film-barbara" data-film-control hidden>Riproduci <span aria-hidden="true">▶</span></button>
+      </div>
+      <figcaption class="landing-film-caption"><a href="/progetti/studio-barbara-t/">Studio Barbara T <span aria-hidden="true">↗</span></a></figcaption>
+    </figure>
+
+    <section class="landing-wrap landing-projects" id="projects" aria-labelledby="lavori">
+      <header class="landing-section-head" data-reveal>
+        <h2 id="lavori">Lavori in evidenza<span class="accent">.</span></h2>
+        <a class="text-link" href="/progetti/">Tutti i progetti <span aria-hidden="true">↗</span></a>
+      </header>
       <div class="work-grid">{featured.map(project => <ProjectCard project={project} />)}</div>
-    </div>
-  </section>
+    </section>
 
-  <section class="wrap home-offer" id="about" aria-labelledby="home-services-title">
-    <header class="section-title" data-reveal>
-      <h2 id="home-services-title">Cosa posso fare per la tua attività<span class="accent">.</span></h2>
-      <a class="text-link" href="/servizi/">Vedi i servizi <span aria-hidden="true">↗</span></a>
-    </header>
-    <div class="home-offer-list" id="skills">
-      {services.map(service => <section data-reveal><h3>{service.title}</h3><p>{service.text}</p></section>)}
-    </div>
-  </section>
-  <Contact />
+    <section class="landing-wrap landing-bio" id="about" aria-labelledby="bio-heading">
+      <div class="landing-bio-label"><h2 id="bio-heading" class="eyebrow">Chi sono</h2><a class="text-link" href="/profilo/">Il mio percorso <span aria-hidden="true">↗</span></a></div>
+      <p class="landing-bio-copy" data-reading-progress>{bio.map(part => <span class:list={{ 'bio-emphasis': part.emphasis }}>{part.text.split(/(\s+)/).map(word => word.trim() ? <span data-reading-word>{word}</span> : word)}</span>)}</p>
+    </section>
+
+    <section class="landing-wrap landing-practice" id="skills" aria-labelledby="skills-heading">
+      <div class="landing-practice-skills">
+        <header class="landing-section-head" data-reveal>
+          <h2 id="skills-heading">Competenze<span class="accent">.</span></h2>
+          <a class="text-link" href="/profilo/competenze/">Lo skillset <span aria-hidden="true">↗</span></a>
+        </header>
+        <div class="landing-skills">
+          {skills.map(skill => <section data-reveal>
+            <h3>{skill.title}</h3>
+            <p>{skill.text}</p>
+            <ul role="list">{skill.tags.map(tag => <li>{tag}</li>)}</ul>
+          </section>)}
+        </div>
+      </div>
+
+      <article class="landing-ai" data-ai-card data-reveal>
+        <div class="landing-ai-copy">
+          <h2>L’AI, dove fa risparmiare tempo<span class="accent">.</span></h2>
+          <p>La uso per velocizzare i controlli ripetitivi. Le scelte di design e l’ultima verifica passano da me.</p>
+        </div>
+        <div class="landing-ai-task">
+          <div class="landing-ai-task-head">
+            <h3>Verifica dei link</h3>
+            <button type="button" role="switch" aria-checked="false" aria-label="Mostra il controllo dei link con supporto AI" class="landing-ai-toggle" data-ai-toggle hidden>
+              <span aria-hidden="true">Off</span><span aria-hidden="true">On</span>
+            </button>
+          </div>
+          <p data-ai-manual>Controllo le pagine e verifico dove portano i collegamenti.</p>
+          <p data-ai-assisted hidden>L’AI aiuta a raccogliere i collegamenti da controllare. Verifico io le correzioni.</p>
+        </div>
+      </article>
+    </section>
+
+    <section class="landing-wrap landing-contact" id="contacts" aria-labelledby="contatti">
+      <figure data-reveal>
+        <blockquote>«Il primo passo è capire come lavori e cosa devono poter fare i tuoi clienti sul sito.»</blockquote>
+        <figcaption>{identity.name}</figcaption>
+      </figure>
+      <div data-reveal>
+        <h2 id="contatti">Parliamo del tuo progetto<span class="accent">.</span></h2>
+        <a class="landing-cta" href="/contatti/">Entra in contatto <span aria-hidden="true">↗</span></a>
+        <a class="landing-email" href={`mailto:${identity.email}`}>{identity.email}</a>
+      </div>
+    </section>
+  </div>
 </Site>
+
+<script>
+  import { setupLanding } from '../lib/landing';
+  setupLanding();
+</script>

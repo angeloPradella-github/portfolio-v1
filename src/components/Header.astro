@@ -1,8 +1,9 @@
 ---
 import { identity } from '../lib/identity';
 const path = Astro.url.pathname;
+const { editorial = false } = Astro.props as { editorial?: boolean };
 ---
-<header class="site-header"><div class="top wrap">
+<header class="site-header" data-editorial={editorial ? '' : undefined}><div class="top wrap">
   <a class="identity" href="/">{identity.name}<span aria-hidden="true">.</span></a>
   <button class="menu-toggle" type="button" aria-controls="menu-principale" aria-expanded="false" hidden>
     <span>Menu</span><span class="menu-icon" aria-hidden="true"></span>
