@@ -19,7 +19,7 @@ export function setupHeader() {
     const scroll = Math.max(0, window.scrollY);
     const movement = scroll - lastScroll;
     header!.classList.toggle('is-scrolled', scroll >= 20);
-    if (mobile.matches || calm.matches || scroll < 20 || header!.contains(document.activeElement)) {
+    if (mobile.matches || calm.matches || scroll < window.innerHeight || header!.contains(document.activeElement)) {
       header!.classList.remove('is-hidden');
     } else if (Math.abs(movement) >= 5) {
       header!.classList.toggle('is-hidden', movement > 0);
