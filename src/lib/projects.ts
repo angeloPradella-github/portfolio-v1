@@ -9,6 +9,7 @@ export interface Project {
   slug: string;
   name: string;
   category: string;
+  card: { title: string; tags: string[] };
   summary: string;
   cover: string;
   alt: string;
@@ -25,6 +26,7 @@ export interface Project {
 export const works: Project[] = [
   {
     slug: 'studio-barbara-t', name: 'Studio Barbara T', category: 'Sito per uno studio di cosmetologia',
+    card: { title: 'Studio Barbara T, dalle consulenze al catalogo', tags: ['Cosmetologia', 'Catalogo', 'SEO locale'] },
     summary: 'Un sito per presentare le consulenze, orientarsi nel catalogo e prendere contatto con lo studio.',
     cover: '/assets/barbara-1440.jpg', mobile: '/assets/barbara-390.jpg',
     alt: 'Pagina iniziale del sito Studio Barbara T', site: 'https://studiobarbarat.it/',
@@ -40,6 +42,7 @@ export const works: Project[] = [
   },
   {
     slug: 'brainbeats', name: 'BrainBeats.ai', category: 'Applicazione web',
+    card: { title: 'BrainBeats.ai, quiz e sfide di ogni giorno', tags: ['App web', 'Quiz', 'Sfide giornaliere'] },
     summary: 'Quiz, trivia e sfide giornaliere con domande generate con il supporto dell’IA.',
     cover: '/assets/brainbeats.webp', mobile: '/assets/brainbeats-mobile.webp', alt: 'Home di BrainBeats.ai con il quiz del giorno',
     site: 'https://frontend-would-you-rather.vercel.app/', embedSite: true,
@@ -48,6 +51,7 @@ export const works: Project[] = [
   },
   {
     slug: 'presto', name: 'Design Presto', category: 'Portale di annunci · Progetto di gruppo',
+    card: { title: 'Design Presto, un portale di annunci per la casa', tags: ['Arredamento', 'Annunci', 'Progetto di gruppo'] },
     summary: 'Un portale per consultare e pubblicare annunci, progettato e sviluppato in team.',
     cover: '/assets/presto.webp', alt: 'Home del portale di annunci Design Presto',
     video: { id: 'wJjnfwaC15Q', start: 28, end: 42 },
@@ -55,6 +59,7 @@ export const works: Project[] = [
   },
   {
     slug: 'smart-notes', name: 'Smart Notes', category: 'Applicazione web · Progetto personale',
+    card: { title: 'Smart Notes, uno spazio per organizzare gli appunti', tags: ['Produttività', 'Ricerca', 'App web'] },
     summary: 'Uno spazio per scrivere, organizzare e ritrovare appunti, con categorie e supporto Markdown.',
     cover: '/assets/smart-notes.webp', alt: 'Vista delle note e dei filtri in Smart Notes',
     site: 'https://angelopradella-github.github.io/smart-notes-v1/', repo: 'https://github.com/angeloPradella-github/smart-notes-v1',
@@ -62,6 +67,7 @@ export const works: Project[] = [
   },
   {
     slug: 'smartwatch', name: 'SmartWatch Store', category: 'Progetto front end',
+    card: { title: 'SmartWatch Store, un prodotto raccontato con lo scroll', tags: ['Landing page', 'Presentazione prodotto', 'Animazione'] },
     summary: 'Una pagina prodotto con una presentazione legata allo scorrimento.',
     cover: '/assets/smartwatch.webp', alt: 'Pagina prodotto dimostrativa SmartWatch Store',
     site: 'https://hackademy-62.gitlab.io/angelo-pradella-presto/',
@@ -72,11 +78,13 @@ export const works: Project[] = [
 export const templates: Project[] = [
   {
     slug: 'nami-sushi', name: 'Nami Sushi', category: 'Template dimostrativo · Ristorazione',
+    card: { title: 'Nami Sushi, dal menu alla prenotazione', tags: ['Ristorazione', 'Menu', 'Template'] },
     summary: 'Una proposta di sito per un ristorante di sushi, con menu e percorso verso la prenotazione.',
     cover: '/assets/sushi.jpg', alt: 'Sushi con salmone, avocado e sesamo', demo: '/demo/sushi.html', sections: [],
   },
   {
     slug: 'studio-dente', name: 'Studio Dente', category: 'Template dimostrativo · Odontoiatria',
+    card: { title: 'Studio Dente, i servizi e la prima visita', tags: ['Odontoiatria', 'Servizi', 'Template'] },
     summary: 'Una proposta per uno studio dentistico, con prestazioni e informazioni per la prima visita.',
     cover: '/assets/dentista.jpg', alt: 'Professionista in uno studio odontoiatrico', demo: '/demo/dentista.html', sections: [],
   },

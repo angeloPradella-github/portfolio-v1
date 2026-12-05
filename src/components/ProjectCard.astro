@@ -1,18 +1,20 @@
 ---
 import type { Project } from '../lib/projects';
 import ProjectVideo from './ProjectVideo.astro';
-interface Props { project: Project; section?: 'progetti' | 'template'; wide?: boolean; priority?: boolean }
-const { project, section = 'progetti', wide = false, priority = false } = Astro.props;
+interface Props { project: Project; section?: 'progetti' | 'template'; priority?: boolean }
+const { project, section = 'progetti', priority = false } = Astro.props;
+const titleId = `card-${project.slug}-title`;
 ---
-<article class="work-card" data-project={project.slug} data-wide={wide ? '' : undefined} data-reveal>
-  <a href={`/${section}/${project.slug}/`}>
+<article class="work-card" data-project={project.slug} data-reveal>
+  <a href={`/${section}/${project.slug}/`} aria-labelledby={titleId}>
     <figure class="work-image" data-video-preview={project.video ? '' : undefined}>
       <img class="work-device" src={`/assets/card-${project.slug}.webp`} alt="" loading={priority ? 'eager' : 'lazy'} decoding="async" />
       {project.video && <ProjectVideo video={project.video} name={project.name} />}
     </figure>
     <div class="work-caption">
-      <div><p class="eyebrow">{project.category}</p><h3>{project.name}</h3><p class="work-summary">{project.summary}</p></div>
-      <span class="arrow" aria-hidden="true">↗</span>
+      <h3 id={titleId}>{project.card.title}</h3>
+      <span class="work-arrow" aria-hidden="true"></span>
+      <ul class="work-tags" role="list">{project.card.tags.map(tag => <li>{tag}</li>)}</ul>
     </div>
   </a>
 </article>

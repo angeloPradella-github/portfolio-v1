@@ -14,13 +14,17 @@ import { works, templates } from '../../lib/projects';
         <a href="#template" data-archive-link><span>Template</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 9h18m-12 0v10"/></svg></a>
       </nav>
     </header>
-    <section class="wrap section-block archive-panel" id="lavori" aria-labelledby="lavori-heading" data-archive-panel>
-      <h2 class="visually-hidden" id="lavori-heading">Lavori in evidenza</h2>
-      <div class="work-grid">{works.map((project, index) => <ProjectCard project={project} priority={index < 2} />)}</div>
+    <section class="work-section archive-panel" id="lavori" aria-labelledby="lavori-heading" data-archive-panel>
+      <div class="wrap">
+        <h2 class="visually-hidden" id="lavori-heading">Lavori in evidenza</h2>
+        <div class="work-grid">{works.map((project, index) => <ProjectCard project={project} priority={index < 2} />)}</div>
+      </div>
     </section>
-    <section class="wrap section-block archive-panel" id="template" aria-labelledby="template-heading" data-archive-panel>
-      <div class="section-title"><div><h2 id="template-heading">Siti dimostrativi<span class="accent">.</span></h2><p class="work-summary">Apri un esempio per provare le pagine come farebbe un cliente. I contenuti illustrano il tipo di sito che si può creare per quell’attività.</p></div></div>
-      <div class="work-grid">{templates.map(project => <ProjectCard project={project} section="template" />)}</div>
+    <section class="work-section archive-panel" id="template" aria-labelledby="template-heading" data-archive-panel>
+      <div class="wrap">
+        <div class="section-title"><div><h2 id="template-heading">Siti dimostrativi<span class="accent">.</span></h2><p class="work-summary">Apri un esempio per provare le pagine come farebbe un cliente. I contenuti illustrano il tipo di sito che si può creare per quell’attività.</p></div></div>
+        <div class="work-grid">{templates.map(project => <ProjectCard project={project} section="template" />)}</div>
+      </div>
     </section>
   </div>
   <Contact />
