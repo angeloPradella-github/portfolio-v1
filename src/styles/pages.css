@@ -173,8 +173,6 @@
 @media (max-width: 700px) {
   .archive-title .deck { margin-top: 12px; }
   .archive-switch { width: 100%; }
-  .case-display { order: -1; }
-  .case-note { min-height: 0; }
   .skill-panel { grid-template-columns: 1fr; }
   .skills-switch { width: 100%; }
   .profile-heading { padding-top: 22px; }

@@ -19,6 +19,8 @@ Il server di sviluppo apre su `http://localhost:4321/`. La build statica finisce
 
 I dati delle schede sono in `src/lib/projects.ts`. Ogni lavoro in `works` genera una pagina in `/progetti/` ed entra nella sitemap. Le voci in `templates` generano pagine dimostrative con `noindex`. I relativi HTML sono in `public/demo/`. Descrizioni, contatti e collegamenti principali sono già nell'HTML della build.
 
+Le card usano un render WebP trasparente per progetto, in `public/assets/card-<slug>.webp`. Sono immagini dei modelli 3D con le schermate dei progetti e si animano tramite CSS.
+
 La Home carica la scena Three.js quando la hero è visibile, con schermo da almeno 1024 px, puntatore preciso e preferenza di movimento standard. Il primo fotogramma WebP viene dal render della stessa scena. Rimane visibile in assenza di WebGL 2, con risparmio dati o su touch. Le due sagome restano in volumi separati per tutta l'animazione. I crediti per modelli e decoder sono in [credits-3d.txt](public/assets/credits-3d.txt).
 
 La scheda Studio Barbara T usa tre coppie di schermate reali, selezionabili per pagina e dispositivo. Il sito pubblico limita l'incorporamento con `frame-ancestors`. I lavori che consentono l'uso in iframe, come BrainBeats.ai, possono impostare `embedSite` per usare l'indirizzo pubblico anche nel visualizzatore. Il visualizzatore usa l'API di schermo intero quando disponibile e un dialogo esteso al viewport come alternativa. Per i lavori con un estratto, `video` definisce l'ID YouTube e l'intervallo in secondi. Il player si carica al passaggio del mouse, mentre la pagina del progetto contiene il link al video completo.

@@ -2,7 +2,6 @@
 import Site from '../../layouts/Site.astro';
 import Contact from '../../components/Contact.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
-import CaseSpotlight from '../../components/CaseSpotlight.astro';
 import { works, templates } from '../../lib/projects';
 ---
 <Site title="Progetti | Angelo G. Pradella" image={works[0].cover}
@@ -17,8 +16,7 @@ import { works, templates } from '../../lib/projects';
     </header>
     <section class="wrap section-block archive-panel" id="lavori" aria-labelledby="lavori-heading" data-archive-panel>
       <h2 class="visually-hidden" id="lavori-heading">Lavori in evidenza</h2>
-      <CaseSpotlight priority />
-      <div class="work-grid related-work">{works.slice(1).map(project => <ProjectCard project={project} />)}</div>
+      <div class="work-grid">{works.map((project, index) => <ProjectCard project={project} priority={index < 2} />)}</div>
     </section>
     <section class="wrap section-block archive-panel" id="template" aria-labelledby="template-heading" data-archive-panel>
       <div class="section-title"><div><h2 id="template-heading">Siti dimostrativi<span class="accent">.</span></h2><p class="work-summary">Apri un esempio per provare le pagine come farebbe un cliente. I contenuti illustrano il tipo di sito che si può creare per quell’attività.</p></div></div>

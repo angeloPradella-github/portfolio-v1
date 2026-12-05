@@ -2,7 +2,6 @@
 import Site from '../layouts/Site.astro';
 import Contact from '../components/Contact.astro';
 import DeviceHero from '../components/DeviceHero.astro';
-import CaseSpotlight from '../components/CaseSpotlight.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import { identity } from '../lib/identity';
 import { works } from '../lib/projects';
@@ -25,8 +24,7 @@ import { works } from '../lib/projects';
   <section class="work-section" id="projects" aria-labelledby="lavori">
     <div class="wrap">
       <div class="section-title" data-reveal><h2 id="lavori">Lavori in evidenza<span class="accent">.</span></h2><a class="text-link" href="/progetti/">Vedi i progetti <span aria-hidden="true">↗</span></a></div>
-      <CaseSpotlight />
-      <div class="work-grid related-work"><ProjectCard project={works[1]} /><ProjectCard project={works[2]} /></div>
+      <div class="work-grid">{works.slice(0, 3).map((project, index) => <ProjectCard project={project} wide={index === 2} />)}</div>
     </div>
   </section>
 
